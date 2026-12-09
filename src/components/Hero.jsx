@@ -13,11 +13,11 @@ import {
 const HEADING_LINE_1 = 'Powering Smarter Hospitals.';
 const HEADING_LINE_2 = 'Transforming Healthcare.';
 const HERO_CARD_IMAGES = [
-  { src: '/assets/images/hero/patient-management.png', alt: 'Patient management workflow' },
-  { src: '/assets/images/hero/appointment-scheduling.png', alt: 'Appointment scheduling workflow' },
-  { src: '/assets/images/hero/bed-ward-management.png', alt: 'Bed and ward management workflow' },
-  { src: '/assets/images/hero/pharmacy-management.png', alt: 'Pharmacy management workflow' },
-  { src: '/assets/images/hero/billing-insurance.png', alt: 'Billing and insurance workflow' },
+  { src: '/assets/images/hero/patient-management.webp', alt: 'Patient management workflow' },
+  { src: '/assets/images/hero/appointment-scheduling.webp', alt: 'Appointment scheduling workflow' },
+  { src: '/assets/images/hero/bed-ward-management.webp', alt: 'Bed and ward management workflow' },
+  { src: '/assets/images/hero/pharmacy-management.webp', alt: 'Pharmacy management workflow' },
+  { src: '/assets/images/hero/billing-insurance.webp', alt: 'Billing and insurance workflow' },
 ];
 const HERO_LOOP_CONFIG = {
   ...defaultLoopCycleConfig,

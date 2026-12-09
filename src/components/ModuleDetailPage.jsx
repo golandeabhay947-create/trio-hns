@@ -93,7 +93,16 @@ export default function ModuleDetailPage({ onOpenModal, forceModuleId }) {
           <div className="module-detail-header-row">
             <div className="module-detail-photo" aria-hidden="true">
               {modulePhoto ? (
-                <img className="module-detail-image" src={modulePhoto} alt="" decoding="async" />
+                <img
+                  className="module-detail-image"
+                  src={modulePhoto}
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                />
               ) : (
                 <i className={`bx ${module.icon}`}></i>
               )}

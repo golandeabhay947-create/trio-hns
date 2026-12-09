@@ -38,9 +38,11 @@ function ModuleTile({ module, onClick, cardRef, isEntering = false, isExiting = 
             src={module.cardImage || module.iconImage}
             alt={isExiting ? '' : `${module.shortTitle} module`}
             className="google-tile-module-img"
-            loading={module.id <= 5 ? 'eager' : 'lazy'}
+            width="1280"
+            height="720"
+            loading={module.id <= 3 ? 'eager' : 'lazy'}
             decoding="async"
-            fetchPriority={module.id <= 5 ? 'high' : 'low'}
+            fetchpriority={module.id === 1 ? 'high' : 'auto'}
           />
         ) : (
           <div className="google-tile-icon-circle">
@@ -393,6 +395,10 @@ export default function Modules({ onOpenModal }) {
                   src={selectedModule.cardImage || selectedModule.iconImage}
                   alt=""
                   className="module-preview-img"
+                  width="1280"
+                  height="720"
+                  loading="eager"
+                  decoding="async"
                 />
               ) : (
                 <i className={`bx ${selectedModule.icon}`}></i>
