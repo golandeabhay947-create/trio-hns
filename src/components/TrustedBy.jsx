@@ -239,8 +239,8 @@ export default function TrustedBy({ showReviews = true } = {}) {
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
-    // Check user preference for reduced motion
-    let autoRotate = !prefersReducedMotion;
+    // Keep the original ambient movement, but honour reduced-motion preferences.
+    const autoRotate = !prefersReducedMotion;
 
     // Scene Setup: Transparent background blending seamlessly with page
     const scene = new THREE.Scene();
@@ -359,14 +359,13 @@ export default function TrustedBy({ showReviews = true } = {}) {
       canvas.style.cursor = 'grab';
     };
 
-    canvas.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
-    canvas.addEventListener('mousemove', onCanvasPointerMove);
-
-    canvas.addEventListener('touchstart', onPointerDown, { passive: true });
-    window.addEventListener('touchmove', onPointerMove, { passive: true });
-    window.addEventListener('touchend', onPointerUp);
+    // Bind interaction to the canvas, rather than the page, so vertical touch
+    // scrolling remains natural while users can still drag the carousel.
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointermove', onCanvasPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
 
     canvas.addEventListener('mouseenter', onMouseEnter);
     canvas.addEventListener('mouseleave', onMouseLeave);
@@ -495,14 +494,11 @@ export default function TrustedBy({ showReviews = true } = {}) {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
 
-      canvas.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('mousemove', onPointerMove);
-      window.removeEventListener('mouseup', onPointerUp);
-      canvas.removeEventListener('mousemove', onCanvasPointerMove);
-
-      canvas.removeEventListener('touchstart', onPointerDown);
-      window.removeEventListener('touchmove', onPointerMove);
-      window.removeEventListener('touchend', onPointerUp);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointermove', onCanvasPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', onPointerUp);
 
       canvas.removeEventListener('mouseenter', onMouseEnter);
       canvas.removeEventListener('mouseleave', onMouseLeave);
@@ -562,44 +558,11 @@ export default function TrustedBy({ showReviews = true } = {}) {
           </h2>
         </div>
 
-        {/* Gold Badges Trust Strip: 10 Years, 200+ Hospitals, 27 Modules, Excellent Service */}
-        <div className="trusted-badges-strip" aria-label="TRIO HIMS Gold Certifications">
-          <div className="trusted-badge-item">
-            <img 
-              src="/assets/images/1-removebg-preview.png" 
-              alt="10 Years Expertise" 
-              className="trusted-badge-img"
-              loading="lazy"
-            />
-            <span className="trusted-badge-caption">10 Years Expertise</span>
-          </div>
-          <div className="trusted-badge-item">
-            <img 
-              src="/assets/images/2-removebg-preview.png" 
-              alt="Deploy in 200+ Hospitals" 
-              className="trusted-badge-img"
-              loading="lazy"
-            />
-            <span className="trusted-badge-caption">200+ Hospitals</span>
-          </div>
-          <div className="trusted-badge-item">
-            <img 
-              src="/assets/images/3-removebg-preview.png" 
-              alt="27 Hospital Modules" 
-              className="trusted-badge-img"
-              loading="lazy"
-            />
-            <span className="trusted-badge-caption">27 Hospital Modules</span>
-          </div>
-          <div className="trusted-badge-item">
-            <img 
-              src="/assets/images/4-removebg-preview(4).png" 
-              alt="Excellent Service and Support System" 
-              className="trusted-badge-img"
-              loading="lazy"
-            />
-            <span className="trusted-badge-caption">Excellent Support</span>
-          </div>
+        <div className="trusted-badges-strip" aria-label="TRIO HIMS credentials">
+          <img className="trusted-badge-image" src="/assets/images/1-removebg-preview.png" alt="10 years expertise" loading="lazy" decoding="async" />
+          <img className="trusted-badge-image" src="/assets/images/2-removebg-preview.png" alt="Deployed in 200+ hospitals" loading="lazy" decoding="async" />
+          <img className="trusted-badge-image" src="/assets/images/3-removebg-preview.png" alt="27 hospital modules" loading="lazy" decoding="async" />
+          <img className="trusted-badge-image" src="/assets/images/4-removebg-preview(4).png" alt="Excellent service and support system" loading="lazy" decoding="async" />
         </div>
 
         {/* =========================================================

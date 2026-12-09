@@ -99,7 +99,7 @@ export function TrustedByPage() {
       accent="Partners"
       intro="Trusted by premier multi-speciality hospitals, research foundations, and surgical institutes across India and international healthcare markets."
     >
-      <TrustedBy />
+      <TrustedBy showReviews={false} />
     </DedicatedPage>
   );
 }

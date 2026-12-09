@@ -17,13 +17,13 @@ import Footer from './components/Footer';
 import DemoModal from './components/DemoModal';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import ModuleDetailPage from './components/ModuleDetailPage';
-import TrustedBy from './components/TrustedBy';
 import useScrollReveal from './lib/useScrollReveal';
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
   useScrollReveal(location.pathname);
 
   useEffect(() => {
@@ -244,7 +244,6 @@ export default function App() {
             element={<ModuleDetailPage onOpenModal={() => setIsModalOpen(true)} />}
           />
         </Routes>
-        {location.pathname !== '/' && location.pathname !== '/trusted-by' ? <TrustedBy /> : null}
       </main>
 
       <Footer onOpenModal={() => setIsModalOpen(true)} />

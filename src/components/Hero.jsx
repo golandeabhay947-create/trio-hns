@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { testimonialsData } from '../data/testimonialsData';
 import {
@@ -13,6 +13,7 @@ const HEADING_LINE_1 = 'Powering Smarter Hospitals.';
 const HEADING_LINE_2 = 'Transforming Healthcare.';
 
 export default function Hero({ onOpenModal, scrolled }) {
+  const heroRef = useRef(null);
   const [text1, setText1] = useState('');
   const [text2, setText2] = useState('');
   const [activeStep, setActiveStep] = useState(1);
@@ -80,8 +81,30 @@ export default function Hero({ onOpenModal, scrolled }) {
     };
   }, []);
 
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
+    let frameId = 0;
+    const updateDepth = () => {
+      frameId = 0;
+      const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(window.innerHeight, 1)));
+      heroRef.current?.style.setProperty('--hero-visual-scroll-shift', `${Math.round(progress * -18)}px`);
+    };
+    const onScroll = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(updateDepth);
+    };
+
+    updateDepth();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   return (
-    <section id="hero" className={`hero-stage ${scrolled ? 'scrolled' : ''}`}>
+    <section ref={heroRef} id="hero" className={`hero-stage ${scrolled ? 'scrolled' : ''}`}>
       <div className="hero-management-visual" aria-hidden="true">
         <img
           src="/assets/images/Futuristic Healthcare Cross in Motion.png"
@@ -91,7 +114,7 @@ export default function Hero({ onOpenModal, scrolled }) {
           fetchpriority="high"
           decoding="async"
         />
-        <div className="hero-bottom-fade"></div>
+        <div className="hero-bottom-fade" />
       </div>
 
       <div className="hero-editorial-stage">
@@ -118,18 +141,14 @@ export default function Hero({ onOpenModal, scrolled }) {
           </p>
 
           <div className={`hero-cta-btn-wrap ${buttonVisible ? 'visible' : ''}`}>
-            <button
-              type="button"
-              className="hero-btn-pill hero-btn-premium"
-              onClick={onOpenModal}
-            >
-              <span className="btn-shimmer-sweep"></span>
+            <button type="button" className="hero-btn-pill hero-btn-premium" onClick={onOpenModal}>
+              <span className="btn-shimmer-sweep" />
               <span className="btn-text">Book a Free Demo</span>
-              <i className="bi bi-arrow-right btn-arrow" aria-hidden="true"></i>
+              <i className="bi bi-arrow-right btn-arrow" aria-hidden="true" />
             </button>
             <Link to="/hospital-modules" className="hero-btn-secondary">
               Explore Modules
-              <i className="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+              <i className="bi bi-grid-3x3-gap" aria-hidden="true" />
             </Link>
             <Link
               to="/testimonials"
@@ -138,13 +157,7 @@ export default function Hero({ onOpenModal, scrolled }) {
             >
               <span className="hero-social-proof-avatars" aria-hidden="true">
                 {testimonialsData.slice(0, 3).map((testimonial) => (
-                  <img
-                    key={testimonial.id}
-                    src={testimonial.image}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img key={testimonial.id} src={testimonial.image} alt="" loading="lazy" decoding="async" />
                 ))}
               </span>
               <span className="hero-social-proof-copy">
@@ -156,30 +169,15 @@ export default function Hero({ onOpenModal, scrolled }) {
 
           <div className="hero-trust-indicators" aria-label="TRIO HIMS compliance and readiness">
             <span className="hero-trust-indicator">
-              <img
-                src="/assets/images/certifications/nabh-logo.png"
-                alt="NABH Accredited"
-                className="hero-cert-mini-logo"
-                loading="eager"
-              />
+              <img src="/assets/images/certifications/nabh-logo.png" alt="NABH Accredited" className="hero-cert-mini-logo" loading="eager" />
               <span>NABH Ready</span>
             </span>
             <span className="hero-trust-indicator">
-              <img
-                src="/assets/images/certifications/iso-27001-logo.png"
-                alt="ISO 27001 Certified"
-                className="hero-cert-mini-logo"
-                loading="eager"
-              />
+              <img src="/assets/images/certifications/iso-27001-logo.png" alt="ISO 27001 Certified" className="hero-cert-mini-logo" loading="eager" />
               <span>ISO 27001 Certified</span>
             </span>
             <span className="hero-trust-indicator hero-trust-indicator-abha">
-              <img
-                src="/assets/images/certifications/abha-logo.png"
-                alt="ABHA ABDM Certified"
-                className="hero-cert-mini-logo"
-                loading="eager"
-              />
+              <img src="/assets/images/certifications/abha-logo.png" alt="ABHA ABDM Certified" className="hero-cert-mini-logo" loading="eager" />
               <span className="position-relative">
                 ABHA / ABDM M1-M3
                 <span className="badge-superscript-new">NEW</span>
@@ -188,85 +186,27 @@ export default function Hero({ onOpenModal, scrolled }) {
           </div>
 
           <div className="hero-certification-badges" aria-label="TRIO HIMS experience and service badges">
-            <img
-              className="hero-certification-badge"
-              src="/assets/images/1-removebg-preview.png"
-              alt="10 years expertise"
-              loading="eager"
-              decoding="async"
-            />
-            <img
-              className="hero-certification-badge"
-              src="/assets/images/2-removebg-preview.png"
-              alt="Deployed in 200+ hospitals"
-              loading="eager"
-              decoding="async"
-            />
-            <img
-              className="hero-certification-badge"
-              src="/assets/images/3-removebg-preview.png"
-              alt="27 hospital modules"
-              loading="eager"
-              decoding="async"
-            />
-            <img
-              className="hero-certification-badge"
-              src="/assets/images/4-removebg-preview(4).png"
-              alt="Excellent service and support system"
-              loading="eager"
-              decoding="async"
-            />
+            <img className="hero-certification-badge" src="/assets/images/1-removebg-preview.png" alt="10 years expertise" loading="eager" decoding="async" />
+            <img className="hero-certification-badge" src="/assets/images/2-removebg-preview.png" alt="Deployed in 200+ hospitals" loading="eager" decoding="async" />
+            <img className="hero-certification-badge" src="/assets/images/3-removebg-preview.png" alt="27 hospital modules" loading="eager" decoding="async" />
+            <img className="hero-certification-badge" src="/assets/images/4-removebg-preview(4).png" alt="Excellent service and support system" loading="eager" decoding="async" />
           </div>
         </div>
 
-        <aside
-          className={`hero-right-mid-block hero-contact-panel ${shortcutsVisible ? 'visible' : ''}`}
-          aria-label="Contact shortcuts"
-        >
+        <aside className={`hero-right-mid-block hero-contact-panel ${shortcutsVisible ? 'visible' : ''}`} aria-label="Contact shortcuts">
           <p className="hero-contact-kicker">Talk to TRIO HIMS</p>
           <div className="hero-contact-shortcuts">
-            <a
-              className="hero-contact-card hero-contact-card-whatsapp"
-              href={TRIO_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with TRIO HIMS on WhatsApp"
-            >
-              <span className="hero-contact-icon hero-icon-whatsapp" aria-hidden="true">
-                <i className="bi bi-whatsapp"></i>
-              </span>
-              <span className="hero-contact-copy">
-                <span className="hero-contact-label">WhatsApp</span>
-                <span className="hero-contact-value">Business chat</span>
-              </span>
+            <a className="hero-contact-card hero-contact-card-whatsapp" href={TRIO_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat with TRIO HIMS on WhatsApp">
+              <span className="hero-contact-icon hero-icon-whatsapp" aria-hidden="true"><i className="bi bi-whatsapp" /></span>
+              <span className="hero-contact-copy"><span className="hero-contact-label">WhatsApp</span><span className="hero-contact-value">Business chat</span></span>
             </a>
-
-            <a
-              className="hero-contact-card hero-contact-card-call"
-              href={TRIO_PHONE_TEL}
-              aria-label={`Call TRIO HIMS at ${TRIO_PHONE_DISPLAY}`}
-            >
-              <span className="hero-contact-icon hero-icon-call" aria-hidden="true">
-                <i className="bi bi-telephone-fill"></i>
-              </span>
-              <span className="hero-contact-copy">
-                <span className="hero-contact-label">Call</span>
-                <span className="hero-contact-value">{TRIO_PHONE_DISPLAY}</span>
-              </span>
+            <a className="hero-contact-card hero-contact-card-call" href={TRIO_PHONE_TEL} aria-label={`Call TRIO HIMS at ${TRIO_PHONE_DISPLAY}`}>
+              <span className="hero-contact-icon hero-icon-call" aria-hidden="true"><i className="bi bi-telephone-fill" /></span>
+              <span className="hero-contact-copy"><span className="hero-contact-label">Call</span><span className="hero-contact-value">{TRIO_PHONE_DISPLAY}</span></span>
             </a>
-
-            <a
-              className="hero-contact-card hero-contact-card-mail"
-              href={TRIO_MAILTO}
-              aria-label="Email TRIO HIMS at info@triocorporation.in"
-            >
-              <span className="hero-contact-icon hero-icon-mail" aria-hidden="true">
-                <i className="bi bi-envelope-fill"></i>
-              </span>
-              <span className="hero-contact-copy">
-                <span className="hero-contact-label">Mail</span>
-                <span className="hero-contact-value">{TRIO_BUSINESS_EMAIL}</span>
-              </span>
+            <a className="hero-contact-card hero-contact-card-mail" href={TRIO_MAILTO} aria-label="Email TRIO HIMS at info@triocorporation.in">
+              <span className="hero-contact-icon hero-icon-mail" aria-hidden="true"><i className="bi bi-envelope-fill" /></span>
+              <span className="hero-contact-copy"><span className="hero-contact-label">Mail</span><span className="hero-contact-value">{TRIO_BUSINESS_EMAIL}</span></span>
             </a>
           </div>
         </aside>
