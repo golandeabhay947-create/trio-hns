@@ -6,6 +6,7 @@ export const modulesData = [
     subtitle: "Front Desk & Admissions",
     icon: "bx-user-plus",
     iconImage: "/assets/images/modules/patient_registration.png",
+    cardImage: "/assets/images/modules/cards/01-patient-registration.png",
     image: "/assets/img/workflow/out-patient2.png",
     category: "Clinical & Front Desk",
     description: "Complete patient lifecycle management from entry to discharge with emergency handling.",
@@ -28,6 +29,7 @@ export const modulesData = [
     subtitle: "Cashless, TPA & Invoicing",
     icon: "bx-receipt",
     iconImage: "/assets/images/modules/billing_cash_counter.png",
+    cardImage: "/assets/images/modules/cards/02-billing-cash-counter.png",
     category: "Finance & Accounts",
     description: "Multi-mode payment billing, corporate/cashless coverage, packages and audits.",
     features: [
@@ -54,6 +56,7 @@ export const modulesData = [
     subtitle: "OPD & E-Prescriptions",
     icon: "bx-pulse",
     iconImage: "/assets/images/modules/doctor_consultation.png",
+    cardImage: "/assets/images/modules/cards/03-doctor-consultation-desk.png",
     image: "/assets/img/workflow/out-patient2.png",
     category: "Clinical & Doctors",
     description: "Electronic health records, doctor consultation desks, and e-prescriptions.",
@@ -74,6 +77,7 @@ export const modulesData = [
     subtitle: "Imaging, X-Ray & DICOM",
     icon: "bx-scan",
     iconImage: "/assets/images/modules/radiology_ris_pacs.png",
+    cardImage: "/assets/images/modules/cards/04-radiology-ris-pacs.png",
     image: "/assets/img/workflow/radiology.png",
     category: "Diagnostics",
     description: "Complete radiology workflow, order processing, and PACS imaging integration.",
@@ -95,6 +99,7 @@ export const modulesData = [
     subtitle: "Unified EMR / EHR History",
     icon: "bx-folder-open",
     iconImage: "/assets/images/modules/electronic_health_records.png",
+    cardImage: "/assets/images/modules/cards/05-electronic-health-records.png",
     category: "Clinical & Doctors",
     description: "Longitudinal health records uniting clinical, diagnostic, and administrative data.",
     features: [
@@ -115,6 +120,7 @@ export const modulesData = [
     subtitle: "Bi-directional Auto-Analyzers",
     icon: "bx-vial",
     iconImage: "/assets/images/modules/laboratory_lis.png",
+    cardImage: "/assets/images/modules/cards/06-laboratory-lis.png",
     image: "/assets/img/workflow/laboratory.png",
     category: "Diagnostics",
     description: "End-to-end pathology workflow with machine interfacing and barcode tracking.",
@@ -137,6 +143,7 @@ export const modulesData = [
     subtitle: "Retail & IPD Drug Dispensing",
     icon: "bx-capsule",
     iconImage: "/assets/images/modules/pharmacy_management.png",
+    cardImage: "/assets/images/modules/cards/07-pharmacy-management.png",
     category: "Inventory & Pharmacy",
     description: "Retail and IPD pharmacy sales, batch/expiry controls, and GST compliance.",
     features: [
@@ -159,6 +166,7 @@ export const modulesData = [
     subtitle: "2-Way Tally ERP Sync",
     icon: "bx-calculator",
     iconImage: "/assets/images/modules/financial_accounting.png",
+    cardImage: "/assets/images/modules/cards/08-financial-accounting.png",
     category: "Finance & Accounts",
     description: "Two-way Tally bridge, accounts receivable, payables, and financial reporting.",
     features: [
@@ -178,6 +186,7 @@ export const modulesData = [
     subtitle: "Vitals, MAR & Handover",
     icon: "bx-first-aid",
     iconImage: "/assets/images/modules/nursing_care_station.png",
+    cardImage: "/assets/images/modules/cards/09-nursing-care-station.png",
     image: "/assets/img/workflow/in-patient.png",
     category: "Inpatient Care",
     description: "Ward administration, vitals charting, doctor order execution, and bed control.",
@@ -199,6 +208,7 @@ export const modulesData = [
     subtitle: "Hospital License Tracking",
     icon: "bx-shield-quarter",
     iconImage: "/assets/images/modules/statutory_compliance.png",
+    cardImage: "/assets/images/modules/cards/10-statutory-compliance.png",
     category: "Administration",
     description: "Centralized tracking and timely automated reminders for hospital statutory licenses.",
     features: [
@@ -216,6 +226,7 @@ export const modulesData = [
     subtitle: "ASTM & HL7 Protocols",
     icon: "bx-devices",
     iconImage: "/assets/images/modules/machine_interfacing.png",
+    cardImage: "/assets/images/modules/cards/11-machine-interfacing.png",
     category: "Technical & Hardware",
     description: "Direct machine integration with analyzers, biometric devices, and display tokens.",
     features: [
@@ -235,6 +246,7 @@ export const modulesData = [
     subtitle: "Equipment AMC & Calibration",
     icon: "bx-wrench",
     iconImage: "/assets/images/modules/asset_maintenance.png",
+    cardImage: "/assets/images/modules/cards/12-asset-maintenance-bam.png",
     category: "Administration",
     description: "Preventive maintenance schedules, breakdown logs, AMC contracts, and depreciation.",
     features: [
@@ -254,6 +266,7 @@ export const modulesData = [
     subtitle: "Digital Passes & Security",
     icon: "bx-id-card",
     iconImage: "/assets/images/modules/visitor_management.png",
+    cardImage: "/assets/images/modules/cards/13-visitor-management.png",
     category: "Administration",
     description: "Digital visitor passes, security checkpoints, and visitor tracking.",
     features: [
@@ -273,6 +286,7 @@ export const modulesData = [
     subtitle: "Clinical Nutrition & 8 Meals",
     icon: "bx-restaurant",
     iconImage: "/assets/images/modules/diet_kitchen_services.png",
+    cardImage: "/assets/images/modules/cards/14-diet-kitchen-services.png",
     category: "Hospital Services",
     description: "Personalized patient nutrition planning, 8-meal cycles, and dietitian reviews.",
     features: [
@@ -292,6 +306,7 @@ export const modulesData = [
     subtitle: "WHO Checklists & Scheduling",
     icon: "bx-cut",
     iconImage: "/assets/images/modules/operation_theatre.png",
+    cardImage: "/assets/images/modules/cards/15-operation-theatre.png",
     category: "Clinical & Surgery",
     description: "OT scheduling, multi-stage clinical checklists, anesthesia notes, and surgical safety.",
     features: [
@@ -313,6 +328,7 @@ export const modulesData = [
     subtitle: "Shifts & Attendance Swaps",
     icon: "bx-calendar-event",
     iconImage: "/assets/images/modules/staff_duty_roster.png",
+    cardImage: "/assets/images/modules/cards/16-staff-duty-roster.png",
     category: "HR & Operations",
     description: "Doctor, nurse, and support staff shift planning with Excel upload and swap approvals.",
     features: [
@@ -331,6 +347,7 @@ export const modulesData = [
     subtitle: "MUSIC-3D Analytics & ROL",
     icon: "bx-store-alt",
     iconImage: "/assets/images/modules/stores_inventory.png",
+    cardImage: "/assets/images/modules/cards/17-stores-inventory.png",
     category: "Inventory & Supply",
     description: "Central warehouse, sub-stores, purchase indents, PO workflows, and MUSIC-3D analytics.",
     features: [
@@ -352,6 +369,7 @@ export const modulesData = [
     subtitle: "Biometric Attendance & Pay",
     icon: "bx-group",
     iconImage: "/assets/images/modules/hrms_staff_payroll.png",
+    cardImage: "/assets/images/modules/cards/18-hrms-staff-payroll.png",
     category: "Administration",
     description: "Staff records, biometric attendance, salary generation, PF/TDS, and appraisals.",
     features: [
@@ -373,6 +391,7 @@ export const modulesData = [
     subtitle: "M1, M2 & M3 National Health Compliance",
     icon: "bx-id-card",
     iconImage: "/assets/images/modules/abha_integration.png",
+    cardImage: "/assets/images/modules/cards/19-abha-integration.png",
     category: "Compliance & ABDM",
     badge: "NEW",
     isNew: true,
@@ -395,6 +414,7 @@ export const modulesData = [
     subtitle: "Real-time Dashboards & Reports",
     icon: "bx-bar-chart-alt-2",
     iconImage: "/assets/images/modules/mis_reports.png",
+    cardImage: "/assets/images/modules/cards/20-mis-executive-analytics.png",
     category: "Administration",
     description: "Executive dashboards, clinical KPIs, financial summaries, and departmental performance intelligence.",
     features: [

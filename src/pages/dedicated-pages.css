@@ -102,6 +102,429 @@
   }
 }
 
+/* ========================================================================
+   HOSPITAL MODULES DIRECTORY — intentionally scoped to /hospital-modules
+   ======================================================================== */
+.dedicated-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 5px 11px;
+  border: 1px solid rgba(38, 83, 195, 0.16);
+  border-radius: 999px;
+  background: rgba(238, 243, 252, 0.82);
+  color: #2653c3;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.dedicated-page-eyebrow::before {
+  color: #ee8515;
+  content: '✦';
+  font-size: 13px;
+}
+
+.dedicated-page--modules .dedicated-page-header {
+  padding-block: 106px 34px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 49% 15%, rgba(238, 133, 21, 0.1), transparent 22%),
+    radial-gradient(circle at 76% 11%, rgba(38, 83, 195, 0.1), transparent 28%),
+    linear-gradient(180deg, #f8faff 0%, #ffffff 86%);
+}
+
+.dedicated-page--modules .dedicated-page-header::before,
+.dedicated-page--modules .dedicated-page-header::after {
+  position: absolute;
+  z-index: 0;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(38, 83, 195, 0.09);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.dedicated-page--modules .dedicated-page-header::before {
+  top: -240px;
+  right: max(-80px, calc((100vw - 1600px) / 2));
+}
+
+.dedicated-page--modules .dedicated-page-header::after {
+  bottom: -280px;
+  left: 9%;
+  border-color: rgba(238, 133, 21, 0.1);
+}
+
+.dedicated-page--modules .dedicated-page-header .container {
+  position: relative;
+  z-index: 1;
+}
+
+.dedicated-page--modules .dedicated-page-brand-bar,
+.dedicated-page--modules .dedicated-breadcrumb {
+  display: none;
+}
+
+.dedicated-page--modules .dedicated-dynamic-title {
+  margin-bottom: 9px;
+  color: #0f2742;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 780;
+  letter-spacing: -0.045em;
+}
+
+.dedicated-page--modules .text-gradient-gemini {
+  background: linear-gradient(120deg, #2653c3 0%, #1c3f99 68%, #ee8515 160%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dedicated-page--modules .dedicated-page-intro {
+  max-width: 720px;
+  color: #475569;
+  font-size: clamp(0.93rem, 1.2vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.dedicated-page--modules .google-modules-section {
+  padding-block: clamp(30px, 4vw, 48px) clamp(64px, 7vw, 96px);
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+}
+
+.dedicated-page--modules .modules-directory-controls {
+  max-width: 1280px;
+  gap: 14px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.dedicated-page--modules .modules-search-input-wrap {
+  max-width: 620px;
+  min-height: 46px;
+  border-color: #d8e1ef;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(15, 39, 66, 0.05);
+}
+
+.dedicated-page--modules .modules-search-input-wrap:focus-within {
+  border-color: #2653c3;
+  box-shadow: 0 0 0 4px rgba(38, 83, 195, 0.1);
+}
+
+.dedicated-page--modules .modules-search-field {
+  color: #0f172a;
+}
+
+.dedicated-page--modules .modules-category-pills {
+  gap: 8px;
+}
+
+.dedicated-page--modules .modules-cat-pill {
+  min-height: 36px;
+  padding: 7px 13px;
+  border-color: #dce4f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.dedicated-page--modules .modules-cat-pill:hover {
+  border-color: rgba(38, 83, 195, 0.45);
+  background: #eef3fc;
+  color: #1c3f99;
+  transform: translateY(-1px);
+}
+
+.dedicated-page--modules .modules-cat-pill.active {
+  border-color: #2653c3;
+  background: linear-gradient(135deg, #2653c3, #1c3f99);
+  color: #ffffff;
+  box-shadow: 0 5px 13px rgba(38, 83, 195, 0.23);
+  transform: translateY(-1px);
+}
+
+.dedicated-page--modules .modules-cat-pill:focus-visible,
+.dedicated-page--modules .google-module-tile:focus-visible {
+  outline: 3px solid rgba(238, 133, 21, 0.55);
+  outline-offset: 3px;
+}
+
+.dedicated-page--modules .modules-results-counter {
+  color: #64748b;
+}
+
+.dedicated-page--modules .modules-results-counter strong {
+  color: #2653c3;
+}
+
+.dedicated-page--modules .google-modules-grid-shell {
+  position: relative;
+  max-width: 1560px;
+  margin: 0 auto;
+  transition: min-height 240ms ease;
+}
+
+.dedicated-page--modules .google-modules-grid {
+  display: grid;
+  max-width: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  margin: 0;
+}
+
+.dedicated-page--modules .google-module-tile-wrap {
+  min-width: 0;
+  height: 100%;
+}
+
+.dedicated-page--modules .google-module-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+  padding: 14px;
+  border: 1px solid #dce4f0 !important;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 39, 66, 0.05) !important;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.dedicated-page--modules .google-tile-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  flex: 0 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(38, 83, 195, 0.1);
+  border-radius: 14px;
+  background: #edf2f8;
+}
+
+.dedicated-page--modules .google-tile-module-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dedicated-page--modules .google-tile-index {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 26px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(15, 39, 66, 0.15);
+  color: #1744ad;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+}
+
+.dedicated-page--modules .tile-idx-arrow {
+  display: none;
+}
+
+.dedicated-page--modules .google-tile-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 13px 2px 1px;
+}
+
+.dedicated-page--modules .module-grid-cat-pill {
+  overflow: hidden;
+  max-width: calc(100% - 42px);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #2255be;
+  font-size: 10.5px;
+  font-weight: 720;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dedicated-page--modules .google-tile-title {
+  min-height: 2.5em;
+  margin: 0;
+  color: #0f2742;
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 730;
+  letter-spacing: -0.018em;
+}
+
+.dedicated-page--modules .google-tile-subtitle {
+  display: -webkit-box;
+  flex: 1 1 auto;
+  min-height: 3.65em;
+  overflow: hidden;
+  color: #64748b;
+  font-size: 12.4px;
+  line-height: 1.45;
+  hyphens: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow-wrap: normal;
+}
+
+.dedicated-page--modules .module-tile-action-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 10px;
+  color: #2653c3;
+  font-size: 12px;
+}
+
+.dedicated-page--modules .badge-abha-new {
+  border-radius: 999px;
+  background: #ee8515;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.dedicated-page--modules .tile-highlight-abha {
+  border-color: rgba(238, 133, 21, 0.5) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8ef 100%) !important;
+}
+
+@media (hover: hover) {
+  .dedicated-page--modules .google-module-tile:hover {
+    border-color: rgba(38, 83, 195, 0.46) !important;
+    box-shadow: 0 12px 24px rgba(15, 39, 66, 0.11) !important;
+    transform: translateY(-3px);
+  }
+
+  .dedicated-page--modules .google-module-tile:hover .google-tile-module-img {
+    transform: scale(1.055);
+  }
+
+  .dedicated-page--modules .google-module-tile:hover .module-tile-action-link i {
+    transform: translateX(3px);
+  }
+}
+
+.dedicated-page--modules .module-tile-action-link i {
+  transition: transform 180ms ease;
+}
+
+/* Leaving tiles occupy an absolute layer, allowing the remaining grid to FLIP into place. */
+.dedicated-page--modules .google-module-tile-wrap--exiting {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation: module-directory-exit 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dedicated-page--modules .google-module-tile-wrap.is-entering {
+  animation: module-directory-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(5n + 2) { animation-delay: 45ms; }
+.dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(5n + 3) { animation-delay: 90ms; }
+.dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(5n + 4) { animation-delay: 135ms; }
+.dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(5n + 5) { animation-delay: 180ms; }
+
+@keyframes module-directory-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes module-directory-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-7px) scale(0.95); }
+}
+
+.dedicated-page--modules .modules-empty-state {
+  display: grid;
+  min-height: 240px;
+  place-content: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+@media (max-width: 1399px) {
+  .dedicated-page--modules .google-modules-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(5n + 2) { animation-delay: 0ms; }
+  .dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(4n + 2) { animation-delay: 45ms; }
+  .dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(4n + 3) { animation-delay: 90ms; }
+  .dedicated-page--modules .google-module-tile-wrap.is-entering:nth-child(4n + 4) { animation-delay: 135ms; }
+}
+
+@media (max-width: 680px) {
+  .dedicated-page--modules .dedicated-page-header { padding-block: 90px 26px; }
+  .dedicated-page--modules .google-modules-section { padding-block: 28px 56px; }
+  .dedicated-page--modules .modules-category-pills {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+    scrollbar-width: thin;
+  }
+  .dedicated-page--modules .modules-cat-pill { flex: 0 0 auto; }
+  .dedicated-page--modules .google-modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dedicated-page--modules .google-module-tile { padding: 12px; }
+  .dedicated-page--modules .google-tile-title { font-size: 14px; }
+  .dedicated-page--modules .google-tile-subtitle { font-size: 11.5px; }
+}
+
+@media (max-width: 379px) {
+  .dedicated-page--modules .google-modules-grid { grid-template-columns: minmax(0, 1fr); }
+  .dedicated-page--modules .google-module-tile-wrap.is-entering { animation-delay: 0ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dedicated-page--modules .modules-cat-pill,
+  .dedicated-page--modules .google-module-tile,
+  .dedicated-page--modules .google-tile-module-img,
+  .dedicated-page--modules .module-tile-action-link i,
+  .dedicated-page--modules .google-module-tile-wrap--exiting,
+  .dedicated-page--modules .google-module-tile-wrap.is-entering {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .dedicated-page--modules .google-module-tile:hover,
+  .dedicated-page--modules .google-module-tile:hover .google-tile-module-img,
+  .dedicated-page--modules .google-module-tile:hover .module-tile-action-link i {
+    transform: none !important;
+  }
+}
+
 
 /* ==============================================================
    ENHANCED MODULE DIRECTORY CONTROLS & SEARCH
@@ -366,12 +789,12 @@
 }
 
 .module-preview-img {
-  width: 76px;
-  height: 76px;
-  object-fit: contain;
-  margin: 0 auto 14px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
   display: block;
-  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.1));
+  filter: none;
 }
 
 /* ==============================================================

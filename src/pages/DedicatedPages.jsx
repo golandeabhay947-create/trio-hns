@@ -15,11 +15,11 @@ import Faq from '../components/Faq';
 import Testimonials from '../components/Testimonials';
 import Contact from '../components/Contact';
 
-function DedicatedPage({ title, accent, intro, children }) {
+function DedicatedPage({ title, accent, eyebrow, intro, children, variant }) {
   const fullTitle = accent ? `${title} ${accent}` : title;
 
   return (
-    <div className="dedicated-page">
+    <div className={`dedicated-page${variant ? ` dedicated-page--${variant}` : ''}`}>
       <header className="dedicated-page-header">
         <div className="container text-center">
           {/* New TRIO HIMS Logo Integration */}
@@ -39,6 +39,8 @@ function DedicatedPage({ title, accent, intro, children }) {
             <i className="bi bi-chevron-right" aria-hidden="true"></i>
             <span>{fullTitle}</span>
           </div>
+
+          {eyebrow ? <p className="dedicated-page-eyebrow">{eyebrow}</p> : null}
 
           {/* Dynamic Page Header Title */}
           <h1 className="section-title-google dedicated-dynamic-title">
@@ -85,6 +87,8 @@ export function HospitalModulesPage({ onOpenModal }) {
     <DedicatedPage
       title="Hospital"
       accent="Modules"
+      eyebrow="20 Integrated Modules"
+      variant="modules"
       intro="Explore TRIO HIMS’s 20 specialized hospital management modules, purpose-built to unify outpatient, inpatient, laboratory, radiology, pharmacy, and financial operations."
     >
       <Modules onOpenModal={onOpenModal} />

@@ -50,6 +50,7 @@ export default function ModuleDetailPage({ onOpenModal, forceModuleId }) {
   }
 
   const highlightPoints = module.features.slice(0, 3);
+  const modulePhoto = module.cardImage || module.image || module.iconImage;
 
   return (
     <section className="module-detail-page">
@@ -90,11 +91,9 @@ export default function ModuleDetailPage({ onOpenModal, forceModuleId }) {
           </div>
 
           <div className="module-detail-header-row">
-            <div className="module-detail-icon-badge" aria-hidden="true">
-              {module.iconImage ? (
-                <img className="module-detail-image" src={module.iconImage} alt={module.shortTitle} />
-              ) : module.image ? (
-                <img className="module-detail-image" src={module.image} alt="" />
+            <div className="module-detail-photo" aria-hidden="true">
+              {modulePhoto ? (
+                <img className="module-detail-image" src={modulePhoto} alt="" decoding="async" />
               ) : (
                 <i className={`bx ${module.icon}`}></i>
               )}

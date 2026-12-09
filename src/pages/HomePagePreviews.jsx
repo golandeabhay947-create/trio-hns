@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Contact from '../components/Contact';
 import KeyFeatures from '../components/KeyFeatures';
@@ -14,23 +14,26 @@ import './home-page-previews.css';
 const WHY_TRIO_ITEMS = [
   {
     title: 'Hospital-Centric Design',
-    icon: 'bi-hospital-fill',
+    image: '/assets/images/why-choose/hospital-centric-design.jpg',
+    imageAlt: 'Clinical team using a hospital operations dashboard at a nursing station',
     description: 'TRIO HIMS is tailor-engineered for rapid clinical desks, ICU nursing stations, and high-volume emergency wards.'
   },
   {
     title: '10+ Yrs TRIO Trust',
-    icon: 'bi-people-fill',
+    image: '/assets/images/why-choose/trio-trust.jpg',
+    imageAlt: 'Hospital leaders and clinical staff collaborating in a modern hospital',
     description: 'Over a decade of TRIO healthcare technology engineering deployed in 200+ hospitals with 24/7 dedicated implementation support.'
   },
   {
     title: 'Unified Hospital Cloud',
-    icon: 'bi-lightbulb-fill',
+    image: '/assets/images/why-choose/unified-hospital-cloud.jpg',
+    imageAlt: 'Connected hospital command centre visualizing clinical data and hospital systems',
     description: 'TRIO unifies 19+ hospital departments into a zero-latency platform with automated bi-directional lab interfacing and 2-way Tally sync.'
   },
   {
     title: 'ABHA & ABDM Compliant',
-    badge: 'NEW',
-    icon: 'bi-shield-check',
+    image: '/assets/images/why-choose/abha-abdm-compliant.jpg',
+    imageAlt: 'Hospital front desk completing a digital patient registration scan',
     description: 'TRIO provides native Ayushman Bharat Digital Mission (ABDM M1–M3) integration, instant ABHA creation, and NABH-ready audit trails.'
   },
 ];
@@ -56,6 +59,7 @@ function SectionLink({ to, children, className = '' }) {
 }
 
 export default function HomePagePreviews({ onOpenModal }) {
+  const [revealedWhyCard, setRevealedWhyCard] = useState(null);
   const previewTestimonials = testimonialsData.slice(0, 3);
   const abhaModule = modulesData.find((m) => m.id === 19);
   const previewModules = [
@@ -114,7 +118,7 @@ export default function HomePagePreviews({ onOpenModal }) {
           </div>
 
           <div className="home-why-outer-card">
-            <div className="home-preview-heading home-why-heading text-center">
+            <div className="home-preview-heading home-why-heading">
               <div className="home-why-eyebrow" aria-label="Why Choose TRIO">
                 <span className="home-why-eyebrow-line" aria-hidden="true"></span>
                 <span>WHY CHOOSE</span>
@@ -130,25 +134,42 @@ export default function HomePagePreviews({ onOpenModal }) {
             </div>
 
             <div className="home-why-subcards-grid">
-              {WHY_TRIO_ITEMS.map((item, idx) => (
-                <Link to="/why-choose-trio" className="home-why-subcard" key={item.title}>
-                  <div className="home-why-subcard-header">
-                    <span className="home-why-subcard-icon" aria-hidden="true">
-                      <i className={`bi ${item.icon}`}></i>
-                    </span>
-                    <span className="home-why-subcard-num">0{idx + 1}</span>
-                  </div>
-                  <h3 className="home-why-subcard-title">
-                    {item.title}
-                    {item.badge && <span className="badge-abha-new ms-2">{item.badge}</span>}
-                  </h3>
-                  <p className="home-why-subcard-desc">{item.description}</p>
-                  <div className="home-why-subcard-arrow" aria-hidden="true">
-                    <span>Learn more</span>
-                    <i className="bi bi-arrow-right"></i>
-                  </div>
-                </Link>
-              ))}
+              {WHY_TRIO_ITEMS.map((item, idx) => {
+                const isRevealed = revealedWhyCard === idx;
+
+                return (
+                  <Link
+                    to="/why-choose-trio"
+                    className={`home-why-subcard${isRevealed ? ' is-revealed' : ''}`}
+                    key={item.title}
+                    aria-expanded={isRevealed}
+                    onFocus={() => setRevealedWhyCard(idx)}
+                    onBlur={() => setRevealedWhyCard(null)}
+                    onClick={(event) => {
+                      const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+                      if (isTouchDevice && !isRevealed) {
+                        event.preventDefault();
+                        setRevealedWhyCard(idx);
+                      }
+                    }}
+                  >
+                    <img
+                      className="home-why-subcard-image"
+                      src={item.image}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="home-why-subcard-content">
+                      <h3 className="home-why-subcard-title">
+                        {item.title}
+                      </h3>
+                      <p className="home-why-subcard-desc">{item.description}</p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
 
             <div className="home-why-cta-wrap home-dual-cta-row text-center">
